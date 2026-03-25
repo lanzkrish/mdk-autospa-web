@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import LoyaltyCard from "@/components/LoyaltyCard";
 
 export default function Home() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem("color-theme");
@@ -13,145 +14,13 @@ export default function Home() {
       stored === "dark" ||
       (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)
     ) {
-      setDarkMode(true);
       document.documentElement.classList.add("dark");
     }
   }, []);
 
-  const toggleDark = () => {
-    setDarkMode((prev) => {
-      const next = !prev;
-      if (next) {
-        document.documentElement.classList.add("dark");
-        localStorage.setItem("color-theme", "dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-        localStorage.setItem("color-theme", "light");
-      }
-      return next;
-    });
-  };
-
   return (
     <>
-      {/* ─── NAVBAR ─── */}
-      <nav className="sticky top-0 z-50 bg-card-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20 items-center">
-            {/* Logo */}
-            <div className="flex items-center shrink-0">
-              <Image
-                src="/logo.png"
-                alt="MDK Auto Spa Logo"
-                width={48}
-                height={48}
-                className="h-12 w-auto mr-3"
-              />
-              <div className="flex flex-col">
-                <span className="font-display font-black text-2xl tracking-tight text-secondary dark:text-primary leading-none">
-                  MDK AUTO SPA
-                </span>
-                <span className="text-xs font-medium text-gray-500 dark:text-gray-400 tracking-wider">
-                  PREMIUM DETAILING
-                </span>
-              </div>
-            </div>
-
-            {/* Desktop Nav */}
-            <div className="hidden md:flex items-center space-x-8">
-              {["Home", "Services", "Loyalty Program", "Contact"].map(
-                (item) => (
-                  <a
-                    key={item}
-                    href={
-                      item === "Home"
-                        ? "#"
-                        : item === "Services"
-                          ? "#services"
-                          : item === "Loyalty Program"
-                            ? "#loyalty"
-                            : "#contact"
-                    }
-                    className="font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors"
-                  >
-                    {item}
-                  </a>
-                )
-              )}
-            </div>
-
-            {/* Desktop Actions */}
-            <div className="hidden md:flex items-center space-x-4">
-              <button
-                onClick={toggleDark}
-                className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors cursor-pointer"
-                aria-label="Toggle dark mode"
-              >
-                <span className="material-icons">
-                  {darkMode ? "light_mode" : "dark_mode"}
-                </span>
-              </button>
-              <a
-                href="#"
-                className="px-5 py-2.5 rounded-full bg-secondary hover:bg-blue-800 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 text-sm"
-              >
-                Admin Login
-              </a>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className="flex items-center md:hidden space-x-2">
-              <button
-                onClick={toggleDark}
-                className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors cursor-pointer"
-                aria-label="Toggle dark mode"
-              >
-                <span className="material-icons">
-                  {darkMode ? "light_mode" : "dark_mode"}
-                </span>
-              </button>
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white focus:outline-none cursor-pointer"
-                aria-label="Open menu"
-              >
-                <span className="material-icons text-3xl">
-                  {mobileMenuOpen ? "close" : "menu"}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Menu Dropdown */}
-          {mobileMenuOpen && (
-            <div className="md:hidden pb-4 border-t border-gray-200 dark:border-gray-700 animate-[fadeIn_0.2s_ease-in]">
-              <div className="flex flex-col space-y-3 pt-4">
-                {[
-                  { label: "Home", href: "#" },
-                  { label: "Services", href: "#services" },
-                  { label: "Loyalty Program", href: "#loyalty" },
-                  { label: "Contact", href: "#contact" },
-                ].map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="px-4 py-2 font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                <a
-                  href="#"
-                  className="mx-4 text-center px-5 py-2.5 rounded-full bg-secondary hover:bg-blue-800 text-white font-semibold shadow-lg transition-all text-sm"
-                >
-                  Admin Login
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
-      </nav>
+      <Navbar />
 
       {/* ─── HERO SECTION ─── */}
       <section className="relative bg-background-dark overflow-hidden">
@@ -237,9 +106,9 @@ export default function Home() {
                 </div>
                 <h3 className="font-display font-bold text-xl mb-3 text-gray-900 dark:text-white">Foam Wash</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">High-pressure foam wash that removes dirt and grime without scratching your paintwork.</p>
-                <a href="#" className="inline-flex items-center text-secondary dark:text-primary font-semibold text-sm hover:underline">
+                <Link href="/services/foam-wash" className="inline-flex items-center text-secondary dark:text-primary font-semibold text-sm hover:underline">
                   Learn More <span className="material-icons text-sm ml-1">arrow_forward</span>
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -354,80 +223,8 @@ export default function Home() {
             </div>
 
             {/* Right - Loyalty Card Visual */}
-            <div className="w-full lg:w-1/2 flex justify-center">
-              <div className="w-full max-w-md bg-black rounded-2xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-gray-800 relative transform rotate-1 hover:rotate-0 transition-all duration-500">
-                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-2xl blur opacity-25" />
-                <div className="relative bg-black rounded-xl p-6 h-full border border-gray-800">
-                  {/* Card Top */}
-                  <div className="flex justify-between items-start mb-6">
-                    <div className="text-white">
-                      <p className="text-[10px] text-gray-400 uppercase tracking-widest mb-1">
-                        Vehicle Number
-                      </p>
-                      <div className="bg-white/10 h-8 w-32 rounded border border-white/20" />
-                    </div>
-                    <div className="text-right">
-                      <h3 className="font-display font-black text-xl md:text-2xl text-secondary-light leading-none">
-                        MDK AUTOSPA
-                      </h3>
-                      <h3 className="font-display font-black text-xl md:text-2xl text-primary leading-none">
-                        LOYALTY CARD
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Stamps Row 1 */}
-                  <div className="flex flex-col gap-4 mb-6 px-1">
-                    <div className="grid grid-cols-5 gap-3">
-                      <div className="aspect-square rounded-full border-2 border-secondary-light flex items-center justify-center">
-                        <span className="material-icons text-secondary-light text-xl opacity-50">
-                          check
-                        </span>
-                      </div>
-                      {[...Array(3)].map((_, i) => (
-                        <div
-                          key={`r1-${i}`}
-                          className="aspect-square rounded-full border-2 border-secondary-light"
-                        />
-                      ))}
-                      <div className="aspect-square rounded-full bg-primary border-2 border-primary flex flex-col items-center justify-center text-center transform scale-125 shadow-[0_0_15px_rgba(255,193,7,0.6)] z-10 relative">
-                        <span className="text-gray-900 font-black text-[10px] leading-none">
-                          50%
-                        </span>
-                        <span className="text-gray-900 font-bold text-[8px] leading-none">
-                          OFF
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Stamps Row 2 */}
-                    <div className="grid grid-cols-6 gap-2">
-                      {[...Array(5)].map((_, i) => (
-                        <div
-                          key={`r2-${i}`}
-                          className="aspect-square rounded-full border-2 border-secondary-light"
-                        />
-                      ))}
-                      <div className="aspect-square rounded-full bg-primary border-2 border-primary flex flex-col items-center justify-center text-center transform scale-125 shadow-[0_0_15px_rgba(255,193,7,0.6)] z-10 relative">
-                        <span className="text-gray-900 font-black text-[10px] leading-none">
-                          FREE
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Footer */}
-                  <div className="text-center mt-6 border-t border-gray-800 pt-4">
-                    <p className="text-white text-xs font-medium uppercase tracking-wide">
-                      Get{" "}
-                      <span className="text-primary font-bold">50% OFF</span>{" "}
-                      on 5th Wash &{" "}
-                      <span className="text-primary font-bold">FREE</span> Wash
-                      after 6 more
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className="w-full lg:w-[55%] flex justify-center transform hover:scale-105 transition-all duration-500 max-w-xl xl:max-w-2xl mx-auto">
+              <LoyaltyCard />
             </div>
           </div>
         </div>
